@@ -1,0 +1,114 @@
+@model IEnumerable<WebTraSua.Models.CartItem>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    decimal totalAmount = ViewBag.TotalAmount ?? 0m;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div>
+        <h2 class="fw-bold text-brown mb-1">Giỏ hàng của bạn</h2>
+        <p class="text-muted mb-0">Kiểm tra các sản phẩm trước khi tiến hành thanh toán</p>
+    </div>
+    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-milktea fw-semibold">
+        &larr; Tiếp tục chọn món
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="card card-milktea border-0 shadow-sm text-center py-5">
+        <div class="card-body">
+            <div class="login-logo mb-3">🧋</div>
+            <h5 class="fw-bold text-brown mb-2">Giỏ hàng hiện đang trống</h5>
+            <p class="text-muted mb-4">Hãy chọn cho mình một ly trà sữa thơm ngon nhé!</p>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-milktea px-4 py-2 fw-semibold">
+                Xem danh sách sản phẩm
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card card-milktea border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-milktea">
+                    <tr>
+                        <th class="ps-4">Sản phẩm</th>
+                        <th class="text-end">Đơn giá</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-end">Thành tiền</th>
+                        <th class="text-center pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var price = item.Product?.Price ?? 0;
+                        var lineTotal = price * item.Quantity;
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@(string.IsNullOrEmpty(item.Product?.ImageUrl) ? "/images/trasua-duongden.svg" : item.Product.ImageUrl)"
+                                         alt="@item.Product?.Name"
+                                         class="cart-thumb" />
+                                    <div>
+                                        <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId"
+                                           class="fw-semibold text-brown text-decoration-none">
+                                            @item.Product?.Name
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-end fw-semibold">@price.ToString("N0") ₫</td>
+                            <td class="text-center">
+                                <span class="badge bg-cream text-brown fs-6 px-3 py-2">@item.Quantity</span>
+                            </td>
+                            <td class="text-end fw-bold product-price">@lineTotal.ToString("N0") ₫</td>
+                            <td class="text-center pe-4">
+                                <form asp-controller="Cart" asp-action="Remove" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                        Gỡ bỏ
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer bg-cream border-0 p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <span class="text-muted me-2">Tổng tiền của giỏ hàng:</span>
+                    <span class="fs-3 fw-bold product-price">@totalAmount.ToString("N0") ₫</span>
+                </div>
+                <form asp-controller="Cart" asp-action="Checkout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-milktea btn-lg px-5 fw-semibold">
+                        Thanh toán
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+}

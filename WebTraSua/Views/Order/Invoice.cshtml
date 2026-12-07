@@ -1,0 +1,75 @@
+@model WebTraSua.Models.Order
+@{
+    ViewData["Title"] = $"Hóa đơn #{Model.Id}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card card-milktea border-0 shadow-sm invoice-card">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="invoice-check mb-2">✓</div>
+                    <h2 class="fw-bold text-brown mb-1">Hóa Đơn Thanh Toán</h2>
+                    <p class="text-muted fw-semibold mb-0">Cảm ơn bạn đã đặt hàng tại MilkTea House!</p>
+                </div>
+
+                <div class="row bg-cream rounded p-3 mb-4 small">
+                    <div class="col-sm-4 mb-2 mb-sm-0">
+                        <div class="text-muted">Mã hóa đơn</div>
+                        <div class="fw-bold text-brown">#HD@(Model.Id.ToString("D4"))</div>
+                    </div>
+                    <div class="col-sm-4 mb-2 mb-sm-0">
+                        <div class="text-muted">Khách hàng</div>
+                        <div class="fw-bold text-brown">@(Model.User?.FullName ?? "Khách hàng")</div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="text-muted">Ngày thanh toán</div>
+                        <div class="fw-bold text-brown">@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold text-brown text-uppercase small mb-3">Danh sách sản phẩm đã thanh toán</h6>
+
+                <div class="table-responsive mb-4">
+                    <table class="table align-middle">
+                        <thead class="table-milktea">
+                            <tr>
+                                <th>Tên sản phẩm</th>
+                                <th class="text-end">Đơn giá</th>
+                                <th class="text-center">Số lượng</th>
+                                <th class="text-end">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var detail in Model.OrderDetails)
+                            {
+                                var lineTotal = detail.UnitPrice * detail.Quantity;
+                                <tr>
+                                    <td class="fw-semibold text-brown">@detail.ProductName</td>
+                                    <td class="text-end">@detail.UnitPrice.ToString("N0") ₫</td>
+                                    <td class="text-center">@detail.Quantity</td>
+                                    <td class="text-end fw-bold">@lineTotal.ToString("N0") ₫</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-light">
+                                <td colspan="3" class="text-end fw-bold fs-5 text-brown">Tổng tiền thanh toán:</td>
+                                <td class="text-end fw-bold fs-4 product-price">@Model.TotalAmount.ToString("N0") ₫</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between gap-3 no-print">
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-milktea px-4 py-2 fw-semibold">
+                        Tiếp tục mua hàng
+                    </a>
+                    <button type="button" onclick="window.print()" class="btn btn-outline-milktea px-4 py-2 fw-semibold">
+                        In hóa đơn
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

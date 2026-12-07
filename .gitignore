@@ -1,0 +1,19 @@
+# Visual Studio & .NET build outputs
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+*.tmp
+
+# Rider / VS Code local settings
+.idea/
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store

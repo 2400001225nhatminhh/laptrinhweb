@@ -1,0 +1,73 @@
+@using Microsoft.AspNetCore.Http
+@{
+    var fullName = Context.Session.GetString("FullName");
+    var isLoggedIn = Context.Session.GetInt32("UserId") != null;
+    var cartCount = ViewBag.CartCount ?? 0;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MilkTea House</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="no-print">
+        <nav class="navbar navbar-expand-lg navbar-light navbar-milktea shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2"
+                   asp-controller="@(isLoggedIn ? "Products" : "Account")"
+                   asp-action="@(isLoggedIn ? "Index" : "Login")">
+                    <span class="brand-icon">🧋</span>
+                    <span>MilkTea House</span>
+                </a>
+
+                @if (isLoggedIn)
+                {
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-2">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Products" asp-action="Index">Danh sách sản phẩm</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-cart-nav btn-sm" asp-controller="Cart" asp-action="Index">
+                                    Xem giỏ hàng
+                                    <span class="badge badge-cart-nav rounded-pill ms-1">@cartCount</span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="user-greeting d-none d-md-inline">Xin chào, <strong>@fullName</strong></span>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-milktea btn-sm">Đăng xuất</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <div class="container py-4 main-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-milktea text-center py-3 no-print">
+        <div class="container">
+            <small>&copy; 2026 MilkTea House — Ứng dụng Web Bán Trà Sữa (ASP.NET Core MVC &amp; Entity Framework Core)</small>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

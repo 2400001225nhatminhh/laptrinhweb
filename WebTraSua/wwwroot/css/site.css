@@ -1,0 +1,219 @@
+:root {
+    --gray-900: #374151;
+    --gray-700: #4B5563;
+    --gray-600: #6B7280;
+    --gray-400: #9CA3AF;
+    --gray-300: #D1D5DB;
+    --gray-200: #E5E7EB;
+    --gray-100: #F3F4F6;
+    --gray-50: #F9FAFB;
+    --white: #FFFFFF;
+}
+
+html, body {
+    min-height: 100vh;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--gray-50);
+    color: var(--gray-900);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-content {
+    flex: 1;
+}
+
+.navbar-milktea {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.navbar-milktea .navbar-brand,
+.navbar-milktea .nav-link,
+.navbar-milktea .user-greeting {
+    color: var(--gray-900) !important;
+}
+
+.navbar-milktea .nav-link:hover {
+    color: var(--gray-600) !important;
+}
+
+.brand-icon {
+    filter: grayscale(100%);
+    opacity: 0.85;
+}
+
+.btn-cart-nav {
+    background-color: var(--gray-100);
+    color: var(--gray-900) !important;
+    border: 1px solid var(--gray-300);
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-cart-nav:hover {
+    background-color: var(--gray-200);
+    border-color: var(--gray-400);
+    color: var(--gray-900) !important;
+}
+
+.badge-cart-nav {
+    background-color: var(--gray-600);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.text-brown {
+    color: var(--gray-900);
+}
+
+.bg-cream {
+    background-color: var(--gray-100);
+}
+
+.bg-caramel {
+    background-color: var(--gray-200);
+    color: var(--gray-700);
+}
+
+.product-price {
+    color: var(--gray-700);
+}
+
+.card-milktea {
+    border-radius: 12px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-200) !important;
+}
+
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(107, 114, 128, 0.12) !important;
+}
+
+.product-img-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--gray-100);
+    padding: 1.5rem;
+    height: 220px;
+}
+
+.product-img,
+.detail-img,
+.cart-thumb {
+    filter: grayscale(100%) opacity(0.9);
+}
+
+.product-img {
+    max-height: 185px;
+    width: auto;
+    object-fit: contain;
+}
+
+.detail-img {
+    max-height: 300px;
+}
+
+.cart-thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background-color: var(--gray-100);
+    border-radius: 8px;
+    padding: 6px;
+}
+
+.btn-milktea {
+    background-color: var(--gray-700);
+    border-color: var(--gray-700);
+    color: var(--white);
+}
+
+.btn-milktea:hover {
+    background-color: var(--gray-900);
+    border-color: var(--gray-900);
+    color: var(--white);
+}
+
+.btn-outline-milktea {
+    color: var(--gray-700);
+    border-color: var(--gray-300);
+    background-color: var(--white);
+}
+
+.btn-outline-milktea:hover {
+    background-color: var(--gray-100);
+    border-color: var(--gray-400);
+    color: var(--gray-900);
+}
+
+.table-milktea {
+    background-color: var(--gray-100);
+    color: var(--gray-900);
+}
+
+.login-logo {
+    font-size: 2.5rem;
+    line-height: 1;
+    filter: grayscale(100%);
+    opacity: 0.8;
+}
+
+.invoice-check {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--gray-100);
+    border: 2px solid var(--gray-600);
+    color: var(--gray-700);
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alert-success,
+.alert-danger,
+.alert-warning {
+    background-color: var(--gray-100);
+    border-color: var(--gray-300);
+    color: var(--gray-900);
+}
+
+code {
+    color: var(--gray-900);
+    background-color: var(--gray-200);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+}
+
+.footer-milktea {
+    background-color: var(--white);
+    border-top: 1px solid var(--gray-200);
+    color: var(--gray-600);
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background-color: #fff;
+    }
+    .invoice-card {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+    }
+}
