@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: webtrasua
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: USE_SQLITE
+        value: "true"
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
